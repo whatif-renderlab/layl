@@ -329,9 +329,26 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(-
 #collection-section{padding-top:clamp(64px,9vh,104px)}
 #collection-section .list{margin-top:0}
 
+/* the honesty label, top of page, and the line in the body */
+.study{
+  position:fixed;top:0;left:0;right:0;z-index:55;
+  display:flex;align-items:center;justify-content:center;
+  height:26px;font-size:9px;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(237,231,219,.62);
+  background:rgba(8,8,10,.74);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(237,231,219,.09);
+}
+.nav{top:26px}
+.demo-line{
+  margin:22px auto 0;max-width:30rem;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;line-height:1.9;
+  color:rgba(237,231,219,.42);
+}
+
 </style>
 </head>
 <body>
+<div class="study" role="note">A study by Adyn Studio</div>
 <div id="grain" aria-hidden="true"></div>
 <div id="vignette" aria-hidden="true"></div>
 
@@ -534,6 +551,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(-
       <button type="submit">Join</button>
     </form>
     <p class="capture-note" id="capture-note"></p>
+    <p class="demo-line">The house, its name and its prices are invented. Nothing here can be ordered.</p>
   </div>
 </section>
 
