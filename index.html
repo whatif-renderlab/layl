@@ -510,7 +510,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x0d0a10, 0.011);
+scene.fog = new THREE.FogExp2(0x2a1a13, 0.0082);
 
 const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 900);
 
@@ -532,7 +532,7 @@ function grainTexture(size = 512) {
   x.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(14, 14);
+  t.repeat.set(90, 90);
   t.colorSpace = THREE.NoColorSpace;
   return t;
 }
@@ -684,7 +684,7 @@ const groundTex = grainTexture(512);
 const ground = new THREE.Mesh(
   groundGeo,
   new THREE.MeshStandardMaterial({
-    color: 0x4a3a2c, roughness: 0.97, metalness: 0, bumpMap: groundTex, bumpScale: 0.35,
+    color: 0x6a5238, roughness: 0.96, metalness: 0, bumpMap: groundTex, bumpScale: 0.55,
   })
 );
 ground.rotation.x = -Math.PI / 2;
@@ -711,10 +711,10 @@ scene.add(ground);
   x.fillStyle = grd; x.fill();
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const ridge = new THREE.Mesh(new THREE.PlaneGeometry(1400, 190), new THREE.MeshBasicMaterial({
+  const ridge = new THREE.Mesh(new THREE.PlaneGeometry(1400, 230), new THREE.MeshBasicMaterial({
     map: tex, transparent: true, depthWrite: false, fog: false,
   }));
-  ridge.position.set(0, 9, -344);
+  ridge.position.set(0, 14, -344);
   scene.add(ridge);
 }
 
@@ -737,23 +737,16 @@ scene.add(ground);
 
 /* ---------------------------------------------------------------- plinth */
 const stoneMat = new THREE.MeshStandardMaterial({
-  color: 0x2b2521, roughness: 0.78, metalness: 0.06, bumpMap: grainTexture(512), bumpScale: 0.12,
+  color: 0x4e4438, roughness: 0.8, metalness: 0.06, bumpMap: grainTexture(512), bumpScale: 0.12,
 });
-stoneMat.bumpMap.repeat.set(4, 4);
+stoneMat.bumpMap.repeat.set(2.5, 2.5);
 const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.62, 1.24, 1, 1, 1), stoneMat);
 plinth.position.y = 0.31;
+plinth.scale.set(1.05, 1, 1.05);
 plinth.rotation.y = -0.16;
 plinth.castShadow = true;
 plinth.receiveShadow = true;
 scene.add(plinth);
-const slab = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.045, 1.34), new THREE.MeshStandardMaterial({
-  color: 0x3a332c, roughness: 0.62, metalness: 0.04,
-}));
-slab.position.y = 0.635;
-slab.rotation.y = -0.16;
-slab.receiveShadow = true;
-slab.castShadow = true;
-scene.add(slab);
 
 /* ---------------------------------------------------------------- bottle */
 const bottle = new THREE.Group();
@@ -817,20 +810,12 @@ bottle.add(label);
 const woodMat = new THREE.MeshStandardMaterial({
   color: 0x150d07, roughness: 0.92, metalness: 0, bumpMap: grainTexture(256), bumpScale: 0.5,
 });
-const tray = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.52, 0.52, 0.035, 64),
-  new THREE.MeshStandardMaterial({ color: 0x8a6b34, metalness: 1, roughness: 0.36, envMapIntensity: 1.2 })
-);
-tray.position.set(0.72, 0.655, 0.30);
-tray.receiveShadow = true;
-tray.castShadow = true;
-scene.add(tray);
 
 for (let i = 0; i < 3; i++) {
   const len = 0.16 + Math.random() * 0.2;
   const w = new THREE.Mesh(new THREE.CylinderGeometry(0.022 + Math.random() * 0.012, 0.03, len, 10, 1), woodMat);
   w.rotation.set(Math.PI / 2 + (Math.random() - 0.5) * 0.5, Math.random() * Math.PI, Math.random() * 0.4);
-  w.position.set(0.70 + (Math.random() - 0.5) * 0.30, 0.68 + Math.random() * 0.04, 0.30 + (Math.random() - 0.5) * 0.30);
+  w.position.set(0.52 + (Math.random() - 0.5) * 0.34, 0.66 + Math.random() * 0.03, 0.26 + (Math.random() - 0.5) * 0.30);
   w.castShadow = true;
   scene.add(w);
 }
@@ -842,11 +827,11 @@ for (let i = 0; i < 7; i++) {
   const m = new THREE.Mesh(
     new THREE.PlaneGeometry(0.9 + Math.random() * 0.7, 1.5 + Math.random() * 1.2),
     new THREE.MeshBasicMaterial({
-      map: smokeTex, transparent: true, opacity: 0.055 + Math.random() * 0.05,
+      map: smokeTex, transparent: true, opacity: 0.10 + Math.random() * 0.06,
       depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffd9b0,
     })
   );
-  m.position.set(0.72 + (Math.random() - 0.5) * 0.26, 1.00 + Math.random() * 0.9, 0.30 + (Math.random() - 0.5) * 0.26);
+  m.position.set(0.54 + (Math.random() - 0.5) * 0.22, 0.95 + Math.random() * 0.9, 0.28 + (Math.random() - 0.5) * 0.22);
   m.userData = { seed: Math.random() * 10, speed: 0.05 + Math.random() * 0.06 };
   smokePlanes.push(m);
   scene.add(m);
@@ -854,7 +839,7 @@ for (let i = 0; i < 7; i++) {
 
 /* the burning chip */
 const emberMesh = new THREE.Mesh(new THREE.SphereGeometry(0.028, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff7a2a, toneMapped: false }));
-emberMesh.position.set(0.72, 0.70, 0.30);
+emberMesh.position.set(0.54, 0.665, 0.28);
 scene.add(emberMesh);
 
 /* dust */
@@ -875,11 +860,11 @@ const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
 scene.add(dust);
 
 /* ---------------------------------------------------------------- lights */
-const hemi = new THREE.HemisphereLight(0x323a5e, 0x2a1a10, 0.72);
+const hemi = new THREE.HemisphereLight(0x3a4468, 0x4a3018, 0.85);
 scene.add(hemi);
 
 const key = new THREE.DirectionalLight(0xffb27a, 2.7);
-key.position.set(-4.5, 2.6, -5.5);
+key.position.set(-5.2, 3.4, 4.6);
 key.castShadow = true;
 key.shadow.mapSize.set(768, 768);
 key.shadow.camera.near = 1;
@@ -896,12 +881,12 @@ const fill = new THREE.DirectionalLight(0x8fa2cf, 0.85);
 fill.position.set(5, 3.4, 6);
 scene.add(fill);
 
-const rim = new THREE.DirectionalLight(0xa9c0ff, 0.75);
-rim.position.set(4.5, 3.2, -6.5);
+const rim = new THREE.DirectionalLight(0xa9c0ff, 1.15);
+rim.position.set(3.6, 2.6, -6.8);
 scene.add(rim);
 
-const ember = new THREE.PointLight(0xc2793c, 2.2, 3.2, 2);
-ember.position.set(0.72, 0.80, 0.30);
+const ember = new THREE.PointLight(0xc2793c, 3.4, 3.6, 2);
+ember.position.set(0.54, 0.74, 0.28);
 scene.add(ember);
 
 /* environment map from the sky gradient, for glass and gold */
@@ -940,7 +925,7 @@ scene.environment = buildEnv();
 
 /* ------------------------------------------------------------ the camera ride */
 const SHOTS_DESKTOP = [
-  { p: [-4.4, 2.05, 9.6], t: [-1.05, 1.72, 0], f: 34 },
+  { p: [-4.4, 2.05, 9.6], t: [-1.05, 1.55, 0], f: 34 },
   { p: [3.5, 1.62, 6.6], t: [-0.70, 1.60, 0], f: 33 },
   { p: [-2.05, 1.35, 4.7], t: [-0.42, 1.36, 0], f: 30 },
   { p: [0.55, 1.66, 4.55], t: [-0.04, 1.36, 0], f: 31 },
@@ -948,10 +933,10 @@ const SHOTS_DESKTOP = [
   { p: [-4.5, 2.15, 9.2], t: [-0.95, 1.85, 0], f: 37 },
 ];
 const SHOTS_MOBILE = [
-  { p: [-5.6, 2.4, 12.4], t: [-1.10, 2.30, 0], f: 38 },
-  { p: [4.2, 1.95, 8.0], t: [-0.65, 2.10, 0], f: 37 },
-  { p: [-2.5, 1.75, 5.6], t: [-0.35, 1.95, 0], f: 33 },
-  { p: [0.62, 2.05, 5.3], t: [-0.02, 1.98, 0], f: 33 },
+  { p: [-5.6, 1.95, 12.4], t: [-1.10, 0.85, 0], f: 38 },
+  { p: [4.2, 1.75, 8.0], t: [-0.65, 1.05, 0], f: 37 },
+  { p: [-2.5, 1.55, 5.6], t: [-0.35, 1.15, 0], f: 33 },
+  { p: [0.62, 1.85, 5.3], t: [-0.02, 1.30, 0], f: 33 },
   { p: [-2.8, 2.5, 5.8], t: [-0.50, 4.90, 0], f: 48 },
   { p: [-5.2, 2.6, 11.0], t: [-1.00, 2.45, 0], f: 41 },
 ];
