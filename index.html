@@ -321,6 +321,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(-
   .band{height:clamp(300px,52vh,440px)}
 }
 
+@media (max-width:900px){
+  .panel[data-window="0"]{top:calc(env(safe-area-inset-top) + 13vh);bottom:auto}
+  .panel[data-window="0"] .sub{max-width:21rem}
+}
+
 </style>
 </head>
 <body>
