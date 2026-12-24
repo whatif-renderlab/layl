@@ -307,7 +307,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(-
 @keyframes ember{0%,100%{opacity:.6}42%{opacity:1}72%{opacity:.76}}
 
 /* full-bleed still between the composition and the collection */
-.band{position:relative;left:50%;margin-left:-50vw;width:100vw;margin:clamp(56px,9vh,110px) 0 0;height:clamp(320px,62vh,560px);overflow:hidden;background:#08080a}
+.band{position:relative;width:100%;margin:0;height:clamp(320px,62vh,560px);overflow:hidden;background:#08080a}
 .band-img{position:absolute;inset:-12% 0;background-size:cover;background-position:50% 52%;will-change:transform}
 .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.55),rgba(8,8,10,.08) 38%,rgba(8,8,10,.84))}
 .band figcaption{
@@ -482,11 +482,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(-
       </article>
     </div>
 
-    <figure class="band">
-      <div class="band-img" data-img="03-wood" aria-hidden="true"></div>
-      <figcaption><span class="band-rule" aria-hidden="true"></span><span>The oud, before it is touched</span></figcaption>
-    </figure>
+  </div>
+</section>
 
+<figure class="band">
+  <div class="band-img" data-img="03-wood" aria-hidden="true"></div>
+  <figcaption><span class="band-rule" aria-hidden="true"></span><span>The oud, before it is touched</span></figcaption>
+</figure>
+
+<section class="sheet" id="collection-section">
+  <div class="sheet-inner">
     <div class="list" id="collection">
       <div class="sheet-head" style="border-bottom:0;padding-bottom:22px;margin-bottom:0">
         <p class="eyebrow"><span class="num">07</span> The collection</p>
